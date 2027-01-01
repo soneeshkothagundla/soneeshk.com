@@ -3,24 +3,47 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var ctas = $('ctas'), panel = $('bk'), msg = $('bkMsg'), days = $('days'), times = $('times'), form = $('bf'), go = form.querySelector('.go');
+  var trigger = $('bookBtn'), close = $('bkClose');
   var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   var fDay = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
   var fDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
   var fTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
   var fLong = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   var fKey = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
-  var groups = {}, chosen = null, loaded = false, busy = false;
+  var groups = {}, chosen = null, loaded = false, loading = false, busy = false;
 
   function say(text, err) { msg.textContent = text; msg.className = 'bk-msg' + (err ? ' err' : ''); }
   function chip(label, sub) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'option');
+    b.tabIndex = -1; b.setAttribute('aria-selected', 'false');
     b.textContent = label;
     if (sub) { var s = document.createElement('small'); s.textContent = sub; b.appendChild(s); }
     return b;
   }
-  function select(list, el) { [].forEach.call(list.children, function (c) { c.classList.toggle('sel', c === el); c.setAttribute('aria-selected', c === el); }); }
+  function setTabStop(list, el) { Array.from(list.children).forEach(function (c) { c.tabIndex = c === el ? 0 : -1; }); }
+  function select(list, el) {
+    setTabStop(list, el);
+    Array.from(list.children).forEach(function (c) { c.classList.toggle('sel', c === el); c.setAttribute('aria-selected', c === el); });
+  }
+  [days, times].forEach(function (list) {
+    list.addEventListener('keydown', function (e) {
+      var options = Array.from(list.children), index = options.indexOf(e.target), next;
+      if (index < 0) return;
+      switch (e.key) {
+        case 'ArrowLeft': case 'ArrowUp': next = Math.max(0, index - 1); break;
+        case 'ArrowRight': case 'ArrowDown': next = Math.min(options.length - 1, index + 1); break;
+        case 'Home': next = 0; break;
+        case 'End': next = options.length - 1; break;
+        default: return;
+      }
+      e.preventDefault();
+      setTabStop(list, options[next]); options[next].focus();
+    });
+  });
 
   function load() {
+    if (loading) return;
+    loading = true;
     say("Checking Soneesh's calendar"); msg.insertAdjacentHTML('beforeend', '<span class="ld"><i></i><i></i><i></i></span>');
     days.innerHTML = ''; times.innerHTML = ''; form.classList.remove('on'); chosen = null; groups = {};
     fetch('/api/slots').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
@@ -29,13 +52,14 @@
       var keys = Object.keys(groups).sort();
       if (!keys.length) { say('No open times in the next 4 weeks. Text instead?'); return; }
       say('Pick a time · shown in your time zone (' + tz.replace(/_/g, ' ') + ')');
-      keys.forEach(function (k, i) {
+      keys.forEach(function (k) {
         var first = groups[k][0], c = chip(fDay.format(first), fDate.format(first));
         c.onclick = function () { select(days, c); showTimes(k); };
         days.appendChild(c);
-        if (!i) { select(days, c); showTimes(k); }
       });
-    }).catch(function () { say("Couldn't load times. Try again in a minute.", true); });
+      select(days, days.firstElementChild); showTimes(keys[0]);
+    }).catch(function () { say("Couldn't load times. Try again in a minute.", true); })
+      .finally(function () { loading = false; });
   }
 
   function showTimes(k) {
@@ -50,6 +74,7 @@
       };
       times.appendChild(c);
     });
+    setTabStop(times, times.firstElementChild);
   }
 
   function check() {
@@ -83,11 +108,12 @@
     ctas.style.display = '';
   }
 
-  $('bookBtn').onclick = function () {
+  trigger.onclick = function () {
     ctas.style.display = 'none'; $('f').classList.remove('on');
     panel.style.display = ''; panel.classList.add('on');
+    close.focus({ preventScroll: true });
     if (!loaded) load();
     panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
-  $('bkClose').onclick = function () { panel.classList.remove('on'); ctas.style.display = ''; };
+  close.onclick = function () { panel.classList.remove('on'); ctas.style.display = ''; trigger.focus(); };
 })();

@@ -1,126 +1,182 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Essays &amp; LinkedIn Archive · Soneesh</title>
-<meta name="description" content="All of Soneesh's LinkedIn posts, with reactions, comments, reposts, and impressions.">
+<title>essays &amp; linkedin archive · soneesh</title>
+<meta name="description" content="an archive of soneesh kothagundla’s linkedin posts.">
 <link rel="canonical" href="https://soneeshk.com/archive">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+<link rel="icon" href="/img/icon.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
-:root{--bg:#fafaf9;--fg:#0a0a0a;--muted:#8a8a87;--in:#e9e9eb;--out:#0a84ff;--card:#fff;--edge:#e4e4e1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--fg:#f5f5f4;--muted:#71716e;--in:#262628;--card:#161617;--edge:#2c2c2e}}
-:root[data-theme=dark]{--bg:#0a0a0a;--fg:#f5f5f4;--muted:#71716e;--in:#262628;--card:#161617;--edge:#2c2c2e}
+:root{color-scheme:dark;--bg:#323437;--fg:#eeeee9;--muted:#b5b7bc;--surface:#292c31;--accent:#8cc5ff}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#242930;--muted:#575c66;--surface:#f7f8fa;--accent:#1b52a0}
 *{margin:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:400 17px/1.5 Figtree,"Google Sans",system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;
-  padding:calc(48px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-main{max-width:640px;margin:0 auto}
-.back{color:var(--out);text-decoration:none;font-size:15px}
-.back:hover{text-decoration:underline}
-h1{font-weight:500;font-size:clamp(30px,6vw,40px);letter-spacing:-.02em;margin:18px 0 6px;line-height:1.15}
-.lede{color:var(--muted);font-size:15px}
-.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
-.tot{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px}
-.tot b{display:block;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.tot span{font-size:12px;color:var(--muted)}
-@media (max-width:520px){.totals{grid-template-columns:repeat(2,1fr)}}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 12px}
-.bar h2{font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sort{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--in)}
-.sort button{all:unset;cursor:pointer;font-size:13px;padding:5px 10px;border-radius:8px;color:var(--muted)}
-.sort button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.sort button:focus-visible{outline:2px solid var(--out)}
-.post{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:18px 18px 14px;margin-top:12px}
-.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
-.meta a{color:var(--out);text-decoration:none;white-space:nowrap}
-.meta a:hover{text-decoration:underline}
-.shared{font-size:13px;color:var(--muted);margin-top:8px}
-.text{margin-top:8px;white-space:pre-line;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
-.text.clip{max-height:9.4em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
-.more{all:unset;cursor:pointer;font-size:14px;color:var(--out);margin-top:4px}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.55 Figtree,"Google Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-transform:lowercase;
+  padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(42px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+main{max-width:54rem;margin:auto}
+a{color:inherit;text-decoration:none}
+a:is(:hover,:focus-visible),button:is(:hover,:focus-visible),summary:is(:hover,:focus-visible){color:var(--accent)}
+:is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+button,summary{font:inherit;cursor:pointer;text-transform:inherit}
+.mast,.bar,.post-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 18px}
+.mast a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.875rem}
+.mast a:is(:hover,:focus-visible){color:var(--accent)}
+h1{font-size:clamp(2.25rem,6vw,3.5rem);font-weight:700;line-height:1.05;letter-spacing:-.055em;margin:clamp(26px,5vw,46px) 0 8px}
+.analytics,.note{color:var(--muted);font-size:.875rem}
+.analytics summary{padding:9px 0}
+.impressions{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.snapshot-date{font-size:.8125rem}
+.totals{display:flex;flex-wrap:wrap;gap:6px 20px;margin:6px 0;font-variant-numeric:tabular-nums}
+.tot{display:flex;flex-direction:row-reverse;gap:.32em}
+.tot dd{color:var(--fg);font-weight:600}
+.snapshot-detail{font-size:.8125rem}
+.posts{margin-top:26px}
+.bar h2{font-size:1rem;font-weight:700}
+.sort{display:flex;flex-wrap:wrap;gap:0 12px}
+.sort button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:.8125rem;white-space:nowrap}
+.sort button:is(:hover,:focus-visible),.sort button[aria-pressed=true]{color:var(--accent)}
+.sort button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.28em}
+.post{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:6px 18px;padding:14px 0 5px}
+.post:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.post-meta{display:flex;flex-wrap:wrap;align-content:start;align-items:center;gap:2px 10px;color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.post-content{min-width:0}
+.text{white-space:pre-line;overflow-wrap:anywhere}
+.text.preview{white-space:normal}
+[hidden]{display:none!important}
+.post-actions{display:flex;align-items:center;gap:0 14px;margin-inline-start:auto}
+.more,.post-link,.loadmore{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:.8125rem}
+.post-link{display:inline-flex;align-items:center}
+:is(.more,.post-link,.loadmore):is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
 .poll{margin-top:10px;display:grid;gap:6px}
-.opt{position:relative;border-radius:10px;background:var(--in);padding:8px 12px;font-size:15px;overflow:hidden;display:flex;justify-content:space-between}
-.opt i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--out) 22%,transparent)}
+.opt{position:relative;border-radius:4px;background:var(--surface);padding:6px 10px;font-size:.8125rem;overflow:hidden;display:flex;justify-content:space-between;gap:8px}
+.opt i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--accent) 20%,transparent)}
 .opt span{position:relative}
-.stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.stats b{color:var(--fg);font-weight:500}
-.top{display:inline-block;margin-left:6px;font-size:11px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--out) 14%,transparent);color:var(--out)}
-.loadmore{all:unset;cursor:pointer;display:block;margin:16px auto 0;padding:10px 18px;border-radius:999px;background:var(--in);font-size:14px;color:var(--fg)}
-.loadmore:focus-visible{outline:2px solid var(--out)}
-footer{margin-top:36px;font-size:12px;color:var(--muted)}
-footer a{color:var(--out);text-decoration:none}
+.shared{margin-top:6px;color:var(--muted);font-size:.8125rem}
+.post-foot{margin-top:3px;column-gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{font-weight:600}
+.top{font-size:.75rem;color:var(--accent);white-space:nowrap}
+.loadmore{display:block;margin:6px auto 0}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 18px;margin-top:30px;font-size:.875rem;color:var(--muted)}
+footer a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes archive-in{from{opacity:.5;transform:translateY(7px)}}
+  h1,.analytics{animation:archive-in .48s cubic-bezier(.2,.8,.25,1) backwards}
+  .analytics{animation-delay:65ms}
+  .sort button,.loadmore{transition:color .18s}
+  .post .full:not([hidden]){animation:archive-in .26s ease-out}
+}
+@media(max-width:540px){
+  .post{grid-template-columns:minmax(0,1fr)}
+  .post-foot{align-items:flex-start;flex-direction:column}
+  .post-actions{margin-inline-start:0}
+}
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="/">&larr; Soneesh</a>
-  <h1>Essays &amp; LinkedIn Archive</h1>
-  <p class="lede">Everything I've posted on LinkedIn, with the numbers.</p>
-  <div class="totals" id="totals"></div>
-  <div class="bar">
-    <h2 id="count">Posts</h2>
-    <div class="sort" role="group" aria-label="Sort posts">
-      <button type="button" data-sort="new" aria-pressed="true">Newest</button>
-      <button type="button" data-sort="imp" aria-pressed="false">Most seen</button>
-      <button type="button" data-sort="eng" aria-pressed="false">Most engaged</button>
+  <header class="mast">
+    <a href="/">← so niche</a>
+    <a href="/media">News &amp; Media →</a>
+  </header>
+  <h1>LinkedIn archive</h1>
+  <details class="analytics" hidden>
+    <summary><span class="impressions" id="impressions"></span> <span class="snapshot-date">through <time id="asof" datetime="2026-10-07">Oct 7, 2026</time></span></summary>
+    <dl class="totals" id="totals"></dl>
+    <p class="snapshot-detail">Newer posts show public counts where available.</p>
+  </details>
+  <section class="posts" aria-labelledby="count">
+    <div class="bar">
+      <h2 id="count">Posts</h2>
+      <div class="sort" role="group" aria-label="Sort posts">
+        <button type="button" data-sort="new" aria-pressed="true">Newest</button>
+        <button type="button" data-sort="imp" aria-pressed="false">Most seen</button>
+        <button type="button" data-sort="eng" aria-pressed="false">Most engaged</button>
+      </div>
     </div>
-  </div>
-  <div id="list"></div>
-  <button type="button" class="loadmore" id="loadmore" hidden>Show more posts</button>
-  <footer>Numbers from LinkedIn as of <span id="asof"></span>. Full posts on <a href="https://www.linkedin.com/in/soneeshk/recent-activity/all/" target="_blank" rel="noopener">LinkedIn</a>.</footer>
+    <div id="list"></div>
+    <button type="button" class="loadmore" id="loadmore" hidden>Show more posts</button>
+    <noscript><p class="note">Enable JavaScript to browse the archive here.</p></noscript>
+  </section>
+  <footer role="contentinfo">
+    <a href="https://www.linkedin.com/in/soneeshk/recent-activity/all/" target="_blank" rel="noopener">All posts on LinkedIn ↗</a>
+    <a href="mailto:skothagundla@college.harvard.edu">skothagundla@college.harvard.edu</a>
+  </footer>
 </main>
 
 <script>
 (function(){
-  // Data: archive-data.json = [[activityId, reactions, comments, reposts, impressions, excerpt], ...],
-  // a snapshot of his own posts (no reposts/reshares). LinkedIn activity ids encode the post time (id >> 22 = ms).
-  var AS_OF='2026-10-07';
+  // Rows: [activityId, reactions, comments, reposts, impressions, excerpt, optional public post slug].
+  // Null counts are unavailable. LinkedIn activity ids encode the post time (id >> 22 = ms).
   var POLLS={'7483729824922955776':{votes:410,options:[['Instagram',32],['LinkedIn',27],['Research Articles',20],['TV News / News Articles',21]]}};
-  var PAGE=25,shown=PAGE,order='new',posts=[];
-  var fmtN=function(n){return n>=1e6?(n/1e6).toFixed(2).replace(/0$/,'')+'M':n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'K':n.toLocaleString('en-US')};
+  var PAGE=25,PREVIEW=170,shown=0,order='new',posts=[];
+  var fmtN=function(n){return n.toLocaleString('en-US')};
   var fmtD=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'});
   var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var list=document.getElementById('list'),more=document.getElementById('loadmore'),best;
-  function card(p){
-    var url='https://www.linkedin.com/feed/update/urn:li:activity:'+p.id+'/',text=p.text||'Photo post (no caption)',long=text.length>280,poll=POLLS[p.id];
-    var h='<article class="post"><div class="meta"><span>'+fmtD.format(new Date(p.t))+(p.id===best?'<span class="top">Most seen</span>':'')+'</span>'
-      +'<a href="'+url+'" target="_blank" rel="noopener">Read on LinkedIn ↗</a></div>'
-      +'<div class="text'+(long?' clip':'')+'">'+esc(text)+'</div>';
-    if(long)h+='<button type="button" class="more">Show more</button>';
+  function stat(n,label){
+    return n===null?'':'<span><b>'+n.toLocaleString('en-US')+'</b> '+label+'</span>';
+  }
+  function byImpressions(a,b){return (b.impressions??-1)-(a.impressions??-1)||b.t-a.t}
+  function engagement(p){return (p.reactions??0)+(p.comments??0)+(p.reposts??0)}
+  function postRow(p){
+    var url=p.slug?'https://www.linkedin.com/posts/'+encodeURIComponent(p.slug):'https://www.linkedin.com/feed/update/urn:li:activity:'+p.id+'/';
+    var text=p.text||'Photo post (no caption)',chars=Array.from(text.trim().replace(/\s+/g,' ')),long=chars.length>PREVIEW,poll=POLLS[p.id],date=new Date(p.t);
+    var excerpt=long?chars.slice(0,PREVIEW).join('').replace(/(\S)\s+\S*$/,'$1').trimEnd()+'…':text;
+    var h='<article class="post" id="post-'+p.id+'" tabindex="-1"><div class="post-meta"><time datetime="'+date.toISOString()+'">'+fmtD.format(date)+'</time>'
+      +(p.id===best?'<span class="top">Most seen</span>':'')+'</div><div class="post-content">'
+      +'<p class="text'+(long?' preview':'')+'">'+esc(excerpt)+'</p>';
+    if(long)h+='<p class="text full" id="excerpt-'+p.id+'" hidden>'+esc(text)+'</p>';
     if(poll)h+='<div class="poll">'+poll.options.map(function(o){return '<div class="opt"><i style="width:'+o[1]+'%"></i><span>'+esc(o[0])+'</span><span>'+o[1]+'%</span></div>'}).join('')+'</div><div class="shared">'+poll.votes+' votes</div>';
-    return h+'<div class="stats"><span><b>'+(p.impressions?p.impressions.toLocaleString('en-US'):'—')+'</b> impressions</span><span><b>'+p.reactions.toLocaleString('en-US')+'</b> reactions</span>'
-      +'<span><b>'+p.comments.toLocaleString('en-US')+'</b> comments</span><span><b>'+p.reposts+'</b> reposts</span></div></article>';
+    var stats=stat(p.impressions||null,'impressions')+stat(p.reactions,'reactions')+stat(p.comments,'comments')+stat(p.reposts,'reposts');
+    return h+'<div class="post-foot">'+(stats?'<div class="stats">'+stats+'</div>':'')
+      +'<div class="post-actions">'+(long?'<button type="button" class="more" aria-controls="excerpt-'+p.id+'" aria-expanded="false">Show more</button>':'')
+      +'<a class="post-link" href="'+url+'" target="_blank" rel="noopener">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a>'
+      +'</div></div></div></article>';
   }
   function sorted(){
-    return posts.slice().sort(order==='imp'?function(a,b){return b.impressions-a.impressions}:order==='eng'?function(a,b){return (b.reactions+b.comments+b.reposts)-(a.reactions+a.comments+a.reposts)}:function(a,b){return b.t-a.t});
+    return posts.slice().sort(order==='imp'?byImpressions:order==='eng'?function(a,b){return engagement(b)-engagement(a)||b.t-a.t}:function(a,b){return b.t-a.t});
   }
-  function render(){
-    list.innerHTML=sorted().slice(0,shown).map(card).join('');
+  function render(append){
+    if(!append)shown=0;
+    var batch=sorted().slice(shown,shown+PAGE),html=batch.map(postRow).join('');
+    if(append)list.insertAdjacentHTML('beforeend',html);
+    else list.innerHTML=html;
+    shown+=batch.length;
     more.hidden=shown>=posts.length;
-    more.textContent='Show more posts ('+(posts.length-Math.min(shown,posts.length))+' left)';
+    more.textContent='Load more posts ('+(posts.length-shown)+' left)';
+    if(append&&batch.length)document.getElementById('post-'+batch[0].id).focus();
   }
   list.addEventListener('click',function(e){
-    var b=e.target.closest('.more');if(!b)return;var t=b.previousElementSibling;
-    b.textContent=t.classList.toggle('clip')?'Show more':'Show less';
+    var b=e.target.closest('.more');if(!b)return;
+    var full=document.getElementById(b.getAttribute('aria-controls')),expanded=full.hidden;
+    full.hidden=!expanded;
+    full.previousElementSibling.hidden=expanded;
+    b.setAttribute('aria-expanded',String(expanded));
+    b.textContent=expanded?'Show less':'Show more';
   });
-  more.onclick=function(){shown+=PAGE;render()};
+  more.onclick=function(){render(true)};
   var btns=[].slice.call(document.querySelectorAll('.sort button'));
-  btns.forEach(function(b){b.onclick=function(){btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});order=b.dataset.sort;shown=PAGE;render()}});
-  fetch('/archive-data.json').then(function(r){return r.json()}).then(function(rows){
-    posts=rows.map(function(r){return{id:r[0],t:Number(BigInt(r[0])>>22n),reactions:r[1],comments:r[2],reposts:r[3],impressions:r[4],text:r[5]}});
-    var sum=function(k){return posts.reduce(function(a,p){return a+p[k]},0)},imp=sum('impressions');
-    document.getElementById('totals').innerHTML=[[fmtN(imp),'impressions'],[fmtN(sum('reactions')),'reactions'],[fmtN(sum('comments')),'comments'],
-      [((sum('reactions')+sum('comments')+sum('reposts'))/imp*100).toFixed(1)+'%','engagement rate']]
-      .map(function(x){return '<div class="tot"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
-    document.getElementById('count').textContent=posts.length+' posts';
-    document.getElementById('asof').textContent=fmtD.format(new Date(AS_OF+'T12:00:00Z'));
-    best=posts.slice().sort(function(a,b){return b.impressions-a.impressions})[0].id;
+  btns.forEach(function(b){b.onclick=function(){btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});order=b.dataset.sort;if(posts.length)render()}});
+  fetch('/archive-data.json').then(function(r){if(!r.ok)throw Error('Archive request failed');return r.json()}).then(function(rows){
+    posts=rows.map(function(r){return{id:r[0],t:Number(BigInt(r[0])>>22n),reactions:r[1],comments:r[2],reposts:r[3],impressions:r[4],text:r[5],slug:r[6]}});
+    var snapshot=posts.filter(function(p){return p.impressions!==null});
+    var sum=function(k){return snapshot.reduce(function(a,p){return a+(p[k]??0)},0)},imp=sum('impressions');
+    document.getElementById('impressions').textContent=fmtN(imp)+' impressions';
+    document.getElementById('totals').innerHTML=[[fmtN(sum('reactions')),'reactions'],[fmtN(sum('comments')),'comments'],
+      [imp?((sum('reactions')+sum('comments')+sum('reposts'))/imp*100).toFixed(1)+'%':'Not available','engagement rate']]
+      .map(function(x){return '<div class="tot"><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
+    document.querySelector('.analytics').hidden=false;
+    document.getElementById('count').textContent=posts.length+(posts.length===1?' post':' posts');
+    best=snapshot.sort(byImpressions)[0]?.id;
     render();
-  }).catch(function(){list.innerHTML='<p class="lede">Couldn\u2019t load posts. Try refreshing.</p>'});
+  }).catch(function(){list.innerHTML='<p class="note">Couldn\u2019t load posts. Try refreshing.</p>'});
 })();
 </script>
 </body>

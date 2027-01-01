@@ -1,20 +1,32 @@
 {
+  "redirects": [
+    {
+      "source": "/donate",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/donate.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/meet/:room",
       "destination": "/meet.html"
     },
     {
-      "source": "/movies",
-      "destination": "/movies.html"
-    },
-    {
-      "source": "/donate",
-      "destination": "/donate.html"
-    },
-    {
       "source": "/archive",
       "destination": "/archive.html"
+    },
+    {
+      "source": "/media",
+      "destination": "/src/media.html"
+    },
+    {
+      "source": "/passport",
+      "destination": "/passport.html"
     }
   ],
   "headers": [

@@ -1,38 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meet · Soneesh</title>
+<title>meet · soneesh</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/icon.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0a0a0a'}}catch(e){}</script>
 <style>
-:root{--bg:#0a0a0a;--fg:#f5f5f4;--muted:#8a8a87;--tile:#161617;--edge:#2c2c2e;--blue:#0a84ff;--red:#ff453a}
+:root{color-scheme:dark;--bg:#323437;--fg:#d1d0c5;--muted:#646669;--tile:#2c2e31;--edge:#45474a;--blue:#72b7ff;--join-fg:#323437;--red:#ca4754}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#323437;--muted:#575c66;--tile:#f7f8fa;--edge:#dce1e8;--blue:#1b52a0;--join-fg:#fff}
 *{margin:0;box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font:400 16px/1.4 Figtree,"Google Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-button{font:inherit;color:inherit}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.4 Figtree,"Google Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;text-transform:lowercase}
+button{font:inherit;color:inherit;text-transform:inherit}
 
 /* Lobby */
-#lobby{position:fixed;inset:0;display:grid;place-items:center;padding:24px}
-.lobby{width:min(420px,100%);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+#lobby{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;
+  padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.lobby{width:min(420px,100%);margin:auto;flex:none;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
 .preview{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--tile)}
 .preview video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .preview .off{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
 .lobby h1{font-weight:500;font-size:22px;letter-spacing:-.01em}
 .lobby p{color:var(--muted);font-size:14px}
-.lobby input{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--tile);border:1px solid var(--edge);border-radius:22px;padding:11px 16px;outline:none;text-align:center}
+.lobby input{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--tile);border:1px solid var(--edge);border-radius:22px;padding:11px 16px;outline:none;text-align:center;text-transform:none}
 .lobby input:focus{border-color:color-mix(in srgb,var(--blue) 60%,var(--edge))}
-.join{width:100%;border:0;border-radius:22px;padding:12px;background:var(--blue);color:#fff;font-weight:500;cursor:pointer;transition:opacity .2s}
+.join{width:100%;border:0;border-radius:22px;padding:12px;background:var(--blue);color:var(--join-fg);font-weight:500;cursor:pointer;transition:opacity .2s}
 .join:disabled{opacity:.4;cursor:default}
 .row{display:flex;gap:10px}
 
 /* Call */
-#call{position:fixed;inset:0;display:none}
+#call{position:fixed;inset:0;display:none;color-scheme:dark;color:var(--fg);--fg:#d1d0c5;--muted:#646669;--tile:#2c2e31}
 #call.on{display:block}
 #remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #remote.contain{object-fit:contain}
@@ -45,10 +50,10 @@ button{font:inherit;color:inherit}
 #self{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));width:min(26vw,180px);aspect-ratio:3/4;
   object-fit:cover;border-radius:18px;background:var(--tile);box-shadow:0 10px 40px rgba(0,0,0,.5);transform:scaleX(-1);transition:opacity .3s}
 #self.sharing{transform:none}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding:calc(14px + env(safe-area-inset-top)) 18px 30px;background:linear-gradient(rgba(0,0,0,.55),transparent);font-size:14px}
-.top .who{font-weight:500}
-.top .t{color:var(--muted);font-variant-numeric:tabular-nums}
+.top .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.top .t{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;padding:10px;
   border-radius:30px;background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06)}
 .bar button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .12s}
@@ -57,12 +62,18 @@ button{font:inherit;color:inherit}
 .bar button.end{background:var(--red);width:64px;border-radius:24px}
 .bar svg{width:22px;height:22px}
 .toast{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);padding:8px 14px;border-radius:16px;background:rgba(28,28,30,.85);
-  font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  width:max-content;max-width:min(28rem,calc(100% - 32px));overflow-wrap:anywhere;text-align:center;
+  font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 #ended{position:fixed;inset:0;display:none;place-items:center;text-align:center}
 #ended.on{display:grid}
 #ended a{color:var(--blue);text-decoration:none;font-size:14px}
 @media (max-width:520px){.bar button{width:44px;height:44px}.bar button.end{width:58px}}
+@media (max-height:480px){
+  #lobby{padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
+  .lobby{gap:8px}
+  .preview{max-height:30vh;max-height:30dvh}
+}
 </style>
 </head>
 <body>
@@ -72,7 +83,7 @@ button{font:inherit;color:inherit}
     <div class="preview"><video id="pv" autoplay playsinline muted></video><div class="off" id="pvoff" hidden>Camera off</div></div>
     <h1>Ready to join?</h1>
     <p id="lobbyNote">A private call on soneeshk.com</p>
-    <input id="name" placeholder="Your name" maxlength="60" autocomplete="name">
+    <input id="name" placeholder="your name" maxlength="60" autocomplete="name">
     <div class="row" style="width:100%">
       <button class="join" id="joinBtn" disabled>Join</button>
     </div>

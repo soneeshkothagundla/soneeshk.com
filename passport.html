@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>passport · soneesh</title>
+<meta name="description" content="a map and timeline of soneesh's travels.">
+<link rel="canonical" href="https://soneeshk.com/passport">
+<link rel="icon" href="/img/icon.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/travel.css">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#323437;--fg:#d1d0c5;--muted:#a19f96;--field:#2c2e31;--edge:#45474a;--out:#72b7ff}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#323437;--muted:#575c66;--field:#f7f8fa;--edge:#dce1e8;--out:#1b52a0}
+*{box-sizing:border-box;margin:0}
+body{padding:0 20px;background:var(--bg);color:var(--fg);font:400 1rem/1.55 Figtree,"Google Sans",system-ui,sans-serif;text-transform:lowercase}
+main{margin:auto}
+.contact-footer{margin-top:30px;color:var(--muted);font-size:.875rem}
+.contact-footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.contact-footer a:is(:hover,:focus-visible){color:var(--out)}
+.contact-footer a:focus-visible{outline:2px solid var(--out);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<main class="travel">
+  <a class="travel-back" href="/">← so niche</a>
+  <h1 class="travel-heading">Passport</h1>
+  <p class="travel-note" data-travel-fallback>If the flight log doesn’t appear, try refreshing with JavaScript enabled.</p>
+  <div data-travel-passport hidden>
+    <div class="travel-card">
+      <svg class="travel-map" data-travel-map viewBox="0 0 720 360" role="img" aria-label="World map showing countries visited, including layovers" hidden></svg>
+      <div class="travel-data"><ul data-travel-totals role="list"></ul></div>
+    </div>
+    <section class="travel-section" aria-labelledby="destinations-heading">
+      <h2 id="destinations-heading">Destinations &amp; layovers</h2>
+      <div data-travel-places></div>
+    </section>
+    <section class="travel-section" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">Flight timeline</h2>
+      <div data-travel-timeline></div>
+    </section>
+  </div>
+  <footer class="contact-footer" role="contentinfo"><a href="mailto:skothagundla@college.harvard.edu">skothagundla@college.harvard.edu</a></footer>
+</main>
+<script type="module" src="/src/travel.js"></script>
+</body>
+</html>

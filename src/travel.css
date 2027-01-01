@@ -1,0 +1,34 @@
+.travel{width:100%;max-width:48rem;padding:24px 0 48px;line-height:1.55}
+.travel[hidden],.travel [hidden]{display:none}
+.travel h2{font-size:.875rem;font-weight:500;letter-spacing:.08em}
+.travel-card{display:block;margin-top:12px;border:1px solid var(--edge);border-radius:12px;background:var(--field);color:var(--fg);text-decoration:none;overflow:hidden}
+a.travel-card:hover{border-color:var(--out)}
+a.travel-card:focus-visible,.travel-back:focus-visible{outline:2px solid var(--out);outline-offset:3px}
+.travel-map{display:block;width:100%;height:auto;background:var(--field);color:var(--muted)}
+.travel-map path{fill:color-mix(in srgb,var(--muted) 24%,var(--field));stroke:var(--field);stroke-width:.4;fill-rule:evenodd}
+.travel-map path.visited,.travel-map .travel-marker{fill:var(--out)}
+.travel-map .travel-marker{stroke:var(--field);stroke-width:1}
+.travel-data{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px}
+.travel-data [data-travel-totals]{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;font-size:.81rem}
+.travel-data strong{font-weight:500;color:var(--out)}
+.travel-arrow,.travel-back{color:var(--out);font-size:.85rem}
+.travel-back{text-decoration:none}
+.travel-back:hover{text-decoration:underline}
+.travel-heading{font-size:clamp(2rem,7vw,3.5rem);font-weight:400;line-height:1.15;letter-spacing:-.06em;margin:28px 0 10px}
+.travel-note{color:var(--muted);font-size:.875rem}
+.travel-section{margin-top:32px}
+.travel-section h3{margin:18px 0 6px;font-size:.875rem;color:var(--muted);font-weight:500}
+.travel-list{list-style:none;padding:0}
+.travel-list li{padding:10px 0;display:grid;grid-template-columns:8rem minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+.travel-list li>:first-child{color:var(--muted)}
+@media(max-width:500px){.travel-list li{grid-template-columns:1fr;gap:2px}}
+[data-travel-timeline] .travel-list li{grid-template-columns:3rem minmax(0,1fr);gap:8px}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes passport-in{from{opacity:.52;transform:translateY(6px)}}
+  @keyframes map-ink{from{fill:color-mix(in srgb,var(--out) 35%,var(--field))}}
+  .travel-heading{animation:passport-in .48s cubic-bezier(.2,.8,.25,1) backwards}
+  .travel-map :is(path.visited,.travel-marker){animation:map-ink .8s .12s ease-out backwards}
+  a.travel-card{transition:border-color .2s ease-out}
+  .travel-arrow{transition:transform .2s ease-out}
+  a.travel-card:is(:hover,:focus-visible) .travel-arrow{transform:translateX(3px)}
+}

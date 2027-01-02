@@ -1,18 +1,19 @@
-// "Book a time": open 10-minute slots from /api/slots (Soneesh's calendar is checked server-side),
-// shown in the visitor's own time zone; booking posts to /api/book, which emails a calendar invite.
+// The /book page: open 10-minute slots from /api/slots (Soneesh's calendar is checked server-side),
+// shown in the visitor's own time zone; the form posts to /api/book, which
+// emails Soneesh the request. Nothing is booked until he accepts it.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var ctas = $('ctas'), panel = $('bk'), msg = $('bkMsg'), days = $('days'), times = $('times'), form = $('bf'), go = form.querySelector('.go');
-  var trigger = $('bookBtn'), close = $('bkClose');
+  var status = $('status'), days = $('days'), times = $('times'), form = $('form'), go = $('go');
+  var field = form.elements;
   var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   var fDay = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
   var fDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
   var fTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
   var fLong = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   var fKey = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
-  var groups = {}, chosen = null, loaded = false, loading = false, busy = false;
+  var groups = {}, chosen = null, busy = false;
 
-  function say(text, err) { msg.textContent = text; msg.className = 'bk-msg' + (err ? ' err' : ''); }
+  function say(text, err) { status.textContent = text; status.className = 'status' + (err ? ' err' : ''); }
   function chip(label, sub) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'option');
     b.tabIndex = -1; b.setAttribute('aria-selected', 'false');
@@ -41,25 +42,23 @@
     });
   });
 
-  function load() {
-    if (loading) return;
-    loading = true;
-    say("Checking Soneesh's calendar"); msg.insertAdjacentHTML('beforeend', '<span class="ld"><i></i><i></i><i></i></span>');
+  // `notice` stays on screen after a reload, so "that time was just taken" isn't wiped right away.
+  function load(notice, day) {
+    if (!notice) say('checking my calendar…');
     days.innerHTML = ''; times.innerHTML = ''; form.classList.remove('on'); chosen = null; groups = {};
     fetch('/api/slots').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
-      loaded = true;
       (d.slots || []).forEach(function (iso) { var t = new Date(iso), k = fKey.format(t); (groups[k] = groups[k] || []).push(t); });
       var keys = Object.keys(groups).sort();
-      if (!keys.length) { say('No open times in the next 4 weeks. Text instead?'); return; }
-      say('Pick a time · shown in your time zone (' + tz.replace(/_/g, ' ') + ')');
+      if (!keys.length) { say('no open times in the next 4 weeks.'); return; }
+      if (!notice) say('times are in your time zone (' + tz.replace(/_/g, ' ') + ')');
       keys.forEach(function (k) {
         var first = groups[k][0], c = chip(fDay.format(first), fDate.format(first));
         c.onclick = function () { select(days, c); showTimes(k); };
         days.appendChild(c);
       });
-      select(days, days.firstElementChild); showTimes(keys[0]);
-    }).catch(function () { say("Couldn't load times. Try again in a minute.", true); })
-      .finally(function () { loading = false; });
+      var at = Math.max(0, keys.indexOf(day));
+      select(days, days.children[at]); showTimes(keys[at]);
+    }).catch(function () { say('couldn’t load my calendar. try again in a minute.', true); });
   }
 
   function showTimes(k) {
@@ -68,8 +67,8 @@
       var c = chip(fTime.format(t));
       c.onclick = function () {
         select(times, c); chosen = t; form.classList.add('on');
-        go.textContent = 'Book ' + fLong.format(t); check();
-        (form.elements['name'].value ? form.email : form.elements['name']).focus({ preventScroll: true });
+        label(); check();
+        (field.name.value ? field.email : field.name).focus({ preventScroll: true });
         form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
       times.appendChild(c);
@@ -77,43 +76,41 @@
     setTabStop(times, times.firstElementChild);
   }
 
+  function label() { go.textContent = 'request ' + fLong.format(chosen); }
   function check() {
-    go.disabled = busy || !chosen || !form.elements['name'].value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim());
+    go.disabled = busy || !chosen || !field.name.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.email.value.trim())
+      || !field.about.value.trim() || field.reason.value.trim().length < 10;
   }
   form.addEventListener('input', check);
 
-  form.onsubmit = function (e) {
-    e.preventDefault(); if (go.disabled) return;
-    busy = true; check(); go.textContent = 'Booking…';
-    fetch('/api/book', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ start: chosen.toISOString(), name: form.elements['name'].value, email: form.email.value, note: form.note.value, website: form.website.value }),
-    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
-      busy = false;
-      if (!res.ok) { say(res.d.error || 'Something went wrong.', true); go.textContent = 'Book ' + fLong.format(chosen); check(); if (res.d.error && /taken/.test(res.d.error)) load(); return; }
-      done(new Date(res.d.start), res.d.url);
-    }).catch(function () { busy = false; say("Couldn't book right now. Try again.", true); go.textContent = 'Book ' + fLong.format(chosen); check(); });
-  };
-
-  // Confirmation lands in the thread as a sent message.
-  function done(start, url) {
-    panel.classList.remove('on'); panel.style.display = 'none';
-    var log = $('log'), b = document.createElement('div'), meta = document.createElement('div');
-    b.className = 'b out'; b.textContent = 'Booked ' + fLong.format(start) + ' 🗓️';
-    meta.className = 'meta'; meta.textContent = 'Invite sent to ' + form.email.value.trim() + ' · ';
-    var a = document.createElement('a'); a.href = url; a.textContent = url.replace('https://', ''); a.style.color = 'inherit';
-    meta.appendChild(a);
-    log.appendChild(b); log.appendChild(meta);
-    requestAnimationFrame(function () { b.classList.add('on'); });
-    ctas.style.display = '';
+  function failed(text) {
+    say(text, true); label(); check();
+    status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  trigger.onclick = function () {
-    ctas.style.display = 'none'; $('f').classList.remove('on');
-    panel.style.display = ''; panel.classList.add('on');
-    close.focus({ preventScroll: true });
-    if (!loaded) load();
-    panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  form.onsubmit = function (e) {
+    e.preventDefault(); if (go.disabled) return;
+    var start = chosen, email = field.email.value.trim();
+    busy = true; check(); go.textContent = 'sending…';
+    fetch('/api/book', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ start: start.toISOString(), name: field.name.value, email: email, about: field.about.value, reason: field.reason.value, website: field.website.value }),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (res) {
+      busy = false;
+      if (res.ok) { done(new Date(res.d.start || start), email); return; }
+      var error = res.d.error || 'something went wrong.';
+      chosen = chosen || start; failed(error);
+      if (/taken/.test(error)) load(true, fKey.format(start));
+    }).catch(function () { busy = false; chosen = chosen || start; failed('couldn’t send that right now. try again.'); });
   };
-  close.onclick = function () { panel.classList.remove('on'); ctas.style.display = ''; trigger.focus(); };
+
+  function done(start, email) {
+    $('pick').hidden = true; $('sub').hidden = true; $('done').hidden = false;
+    $('title').textContent = 'request sent.'; $('help').textContent = 'need to change it?';
+    $('when').textContent = fLong.format(start);
+    $('to').textContent = email;
+    scrollTo(0, 0); $('title').focus({ preventScroll: true });
+  }
+
+  load();
 })();

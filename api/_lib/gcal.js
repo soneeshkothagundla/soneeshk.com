@@ -1,4 +1,4 @@
-// Shared Google Calendar helpers for /api/slots and /api/book.
+// Shared Google Calendar helpers for /api/slots, /api/book and /api/request.
 // Soneesh's calendar is only ever read here, on the server; visitors only see open slot times.
 const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GCAL_REFRESH_TOKEN } = process.env;
 const CAL = 'https://www.googleapis.com/calendar/v3';

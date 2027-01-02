@@ -17,6 +17,14 @@
       "destination": "/meet.html"
     },
     {
+      "source": "/book",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/request",
+      "destination": "/request.html"
+    },
+    {
       "source": "/archive",
       "destination": "/archive.html"
     },

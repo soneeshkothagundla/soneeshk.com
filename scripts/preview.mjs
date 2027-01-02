@@ -12,7 +12,7 @@ const concepts = {
   '/preview/byline': { id: 'byline', label: 'The Byline', number: '01', color: '#f5f0e5' },
   '/preview/atlas': { id: 'atlas', label: 'The Atlas', number: '02', color: '#101b26' },
 };
-const pages = { '/archive': '/archive.html', '/media': '/src/media.html', '/passport': '/passport.html' };
+const pages = { '/book': '/book.html', '/request': '/request.html', '/archive': '/archive.html', '/media': '/src/media.html', '/passport': '/passport.html' };
 const updateCopy = {
   'dec 7': 'Dec 7', 'jama oncology coverage': 'JAMA Oncology coverage',
   'bsv applications open': 'BSV applications open',
@@ -92,6 +92,20 @@ function send(res, status, body, type = 'text/plain; charset=utf-8', headers = {
   res.end(res.req.method === 'HEAD' ? undefined : body);
 }
 
+// Pretend meeting requests: the form and the accept page work here, but no email or calendar is touched.
+let pretend = { start: '2027-01-08T21:00:00.000Z', name: 'Sample Person', email: 'sample@example.com', about: 'student, just an example', reason: 'this is a made-up request so you can see the page.', state: 'open' };
+async function pretendRequest(req, path) {
+  let text = '';
+  for await (const chunk of req) if ((text += chunk).length > 20000) return { error: 'Too long.' };
+  const { start, name, email, about, reason, accept } = JSON.parse(text);
+  if (path === '/api/book') {
+    pretend = { start, name, email, about, reason, state: 'open' };
+    return { ok: true, start };
+  }
+  if (accept) pretend = { ...pretend, state: 'accepted', url: 'https://soneeshk.com/meet/preview-only' };
+  return pretend;
+}
+
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, `http://${host}:${port}`).pathname;
@@ -99,19 +113,26 @@ const server = createServer(async (req, res) => {
     if (path === '/__preview-data/rest/v1/rpc/poll_results' || path === '/__preview-data/rest/v1/site_reactions') {
       return send(res, 200, '[]', types['.json']);
     }
+    if (req.method === 'POST' && (path === '/api/book' || path === '/api/request')) {
+      return send(res, 200, JSON.stringify(await pretendRequest(req, path)), types['.json']);
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Writes are disabled in this preview.');
     if (path === '/api/x-followers') {
       const response = await getXFollowers();
       return send(res, response.status, await response.text(), types['.json']);
     }
-    if (path === '/api/slots') return send(res, 503, '{"error":"Booking is disabled in this preview."}', types['.json']);
+    // Real open times, read-only.
+    if (path === '/api/slots') {
+      const response = await fetch('https://soneeshk.com/api/slots');
+      return send(res, response.status, await response.text(), types['.json']);
+    }
     if (['/api/status', '/api/sleep', '/api/steps'].includes(path)) return send(res, 200, '{}', types['.json']);
     if (Object.hasOwn(concepts, path) || path === '/index.html') {
       const html = await readFile(resolve(root, 'index.html'), 'utf8');
       return send(res, 200, renderHomepage(html, path === '/index.html' ? '/' : path), types['.html']);
     }
     const asset = path === '/__preview.css' ? '/scripts/preview.css' : pages[path] || path;
-    const allowed = /^\/(?:src|img)\/[\w./-]+$|^\/(?:archive(?:-data\.json|\.html)|passport\.html|privacy\.html|og\.png|book\.js)$/;
+    const allowed = /^\/(?:src|img)\/[\w./-]+$|^\/(?:archive(?:-data\.json|\.html)|passport\.html|book\.html|request\.html|privacy\.html|og\.png|book\.js|request\.js)$/;
     if (path !== '/__preview.css' && !allowed.test(asset)) return send(res, 404, 'Not found.');
     const type = types[extname(asset)];
     if (!type) return send(res, 404, 'Not found.');

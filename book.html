@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>request a meeting · soneesh</title>
+<meta name="description" content="ask for a time to talk to soneesh kothagundla.">
+<meta property="og:title" content="request a meeting with soneesh">
+<meta property="og:description" content="10 minutes, video call. pick a time and say why.">
+<meta property="og:url" content="https://soneeshk.com/book">
+<link rel="canonical" href="https://soneeshk.com/book">
+<link rel="icon" href="/img/icon.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#323437;--fg:#eeeee9;--muted:#b5b7bc;--edge:#4b4e53;--accent:#8cc5ff;--err:#ff9aa2}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#0b0d12;--muted:#575c66;--edge:#dcdfe4;--accent:#1447e6;--err:#b3261e}
+*{margin:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.55 Figtree,"Google Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-transform:lowercase;
+  padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(42px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+main{max-width:36rem;margin:auto}
+a{color:inherit;text-decoration:none}
+a:is(:hover,:focus-visible){color:var(--accent)}
+:is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.875rem}
+h1{font-size:clamp(2.25rem,6vw,3rem);font-weight:700;line-height:1.05;letter-spacing:-.055em;margin:clamp(22px,5vh,46px) 0 8px}
+.sub,.status,.done p{color:var(--muted)}
+.status{font-size:.875rem;min-height:1.4em;margin:26px 0 12px}
+.status.err{color:var(--err)}
+button,input,textarea{font:inherit;color:inherit;text-transform:inherit}
+.days,.times{display:grid;gap:6px}
+.days{grid-template-columns:repeat(auto-fill,minmax(4.1rem,1fr));margin-bottom:18px}
+.times{grid-template-columns:repeat(auto-fill,minmax(5.4rem,1fr))}
+.chip{min-height:44px;padding:6px 4px;border:1px solid var(--edge);border-radius:8px;background:none;font-size:.9375rem;line-height:1.3;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .15s}
+.chip:hover{border-color:var(--fg)}
+.chip small{display:block;font-size:.75rem;opacity:.7}
+.chip.sel{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+form{display:none;gap:8px;margin-top:20px;scroll-margin-bottom:24px}
+form.on{display:grid}
+input,textarea{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:none}
+textarea{display:block;min-height:104px;padding:10px 12px;resize:vertical}
+input[type=email]{text-transform:none}
+::placeholder{opacity:1;color:var(--muted)}
+input:focus,textarea:focus{outline:0;border-color:var(--fg)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.go{min-height:48px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:600;cursor:pointer}
+.go:disabled{opacity:.35;cursor:default}
+.done{margin-top:28px}
+.done p+p{margin-top:6px}
+.done b{color:var(--fg);font-weight:600}
+.done a,footer a{text-decoration:underline;text-underline-offset:.2em}
+.done :is(a,.to){text-transform:none;overflow-wrap:anywhere}
+footer{margin-top:40px;color:var(--muted);font-size:.875rem}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← so niche</a>
+  <h1 id="title" tabindex="-1">request a meeting</h1>
+  <p class="sub" id="sub">10 minutes, video call. pick a time and tell me why.</p>
+  <section id="pick" aria-labelledby="title">
+    <p class="status" id="status" role="status">checking my calendar…</p>
+    <div class="days" id="days" role="listbox" aria-label="Day" aria-orientation="horizontal"></div>
+    <div class="times" id="times" role="listbox" aria-label="Time"></div>
+    <form id="form" novalidate>
+      <input name="name" placeholder="your name" aria-label="Your name" autocomplete="name" maxlength="80" required>
+      <input name="email" type="email" placeholder="your email" aria-label="Your email" autocomplete="email" maxlength="254" required>
+      <input name="about" placeholder="who are you? (school, company, or a link)" aria-label="Who are you? School, company, or a link" maxlength="160" required>
+      <textarea name="reason" placeholder="why do you want to meet?" aria-label="Why do you want to meet?" maxlength="600" required></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="go" id="go" type="submit" disabled>request</button>
+    </form>
+  </section>
+  <section class="done" id="done" hidden>
+    <p><b id="when"></b></p>
+    <p>it’s not booked yet. if i accept, the invite goes to <span class="to" id="to"></span>.</p>
+  </section>
+  <footer><span id="help">none of these work?</span> <a href="mailto:skothagundla@college.harvard.edu">email me</a></footer>
+</main>
+<noscript><style>#pick{display:none}</style></noscript>
+<script src="/book.js"></script>
+</body>
+</html>
